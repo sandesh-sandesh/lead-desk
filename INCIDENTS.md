@@ -168,3 +168,5 @@ The test failed before the fix and passed after the fix.
 **Test:** Added a duplicate-submission test that submits the same enquiry twice and verifies that only one lead and one outbox email are created.
 
 **Verification:** `npm test` — all 11 tests passed.
+
+**Production deployment note:** Migration `005_unique_submission_id.sql` creates a partial unique index on non-null submission IDs. The local database was checked and contained no duplicate non-null submission IDs. Production database access was not provided, so production duplicate verification and migration execution have not been performed. Before deployment, the production operator must check for existing duplicate submission IDs, resolve any conflicts, and then apply migration 005. Production deployment has not been independently verified.
